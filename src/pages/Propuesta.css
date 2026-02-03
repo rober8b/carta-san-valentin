@@ -1,0 +1,99 @@
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+}
+
+/* ───── Papel ───── */
+.paper {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 3 / 4;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Capa interna para ubicar botones */
+.paper-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding-left: 14%;
+  padding-bottom: 28%;
+}
+
+/* ───── Opciones ───── */
+.choices {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+
+/* Label completo */
+.handmade-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  color: #b12b2b;
+  cursor: pointer;
+}
+
+/* Ocultamos el radio */
+.handmade-option input {
+  display: none;
+}
+
+/* Cuadrado dibujado */
+.box {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #b12b2b;
+  border-radius: 4px;
+  position: relative;
+  transform: rotate(-2deg);
+}
+
+/* Tilde hecho a mano */
+.box::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 7px;
+  border-left: 3px solid #b12b2b;
+  border-bottom: 3px solid #b12b2b;
+  left: 4px;
+  top: 6px;
+  transform: rotate(-45deg) scale(0.2);
+  opacity: 0;
+  transform-origin: left bottom;
+}
+/* Texto */
+.text {
+  transform: rotate(-1deg);
+}
+
+.handmade-option input:checked + .box::after {
+  opacity: 1;
+  animation: draw-check 0.35s ease-out forwards;
+}
+
+@keyframes draw-check {
+  0% {
+    transform: rotate(-45deg) scale(0.2);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-45deg) scale(1);
+    opacity: 1;
+  }
+}

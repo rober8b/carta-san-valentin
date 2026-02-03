@@ -1,0 +1,71 @@
+.polaroid-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Estilo base polaroid */
+.polaroid {
+  position: absolute;
+  background-color: white;
+  padding: 10px 10px 45px 10px;
+  border: 1px solid #bfbfbf;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.35);
+  width: clamp(110px, 28vw, 160px);
+  transition: transform 0.3s ease;
+}
+
+.polaroid img,
+.polaroid video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* Video sin controles visibles */
+.polaroid.video video {
+  pointer-events: none;
+}
+
+/* POSICIONES */
+/* POSICIONES */
+.p1 {
+  top: 30%;
+  left: 4%;
+  transform: rotate(-8deg);
+}
+
+.p2 {
+  top: 40%;
+  right: 4%;
+  transform: rotate(6deg);
+}
+
+/* ⬇️ ACERCAMOS LAS DE ABAJO */
+.p3 {
+  bottom: 22%;
+  left: 8%;
+  transform: rotate(3deg);
+}
+
+.p4 {
+  bottom: 20%;
+  right: 8%;
+  transform: rotate(-4deg);
+}
+
+/* Mobile ajustes */
+@media (max-width: 480px) {
+  .polaroid {
+    width: 120px;
+    box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .p1 { top: 45%; left: 10%; }
+  .p2 { top: 45%; right: 15%; }
+  .p3 { bottom: 8%; left: 15%; }
+  .p4 { bottom: 4%; right: 10%; }
+}

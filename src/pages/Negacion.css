@@ -1,0 +1,38 @@
+.no-wrapper {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.no-wrapper h1 {
+  font-size: 3rem;
+  color: #b12b2b;
+}
+
+.no-wrapper p {
+  font-size: 1.2rem;
+  color: #b12b2b;
+}
+
+.no-wrapper button {
+  margin-top: 1rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  border-radius: 2rem;
+  border: 2px solid #b12b2b;
+  background: #b12b2b;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.no-wrapper button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(177, 43, 43, 0.25);
+}
+

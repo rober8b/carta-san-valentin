@@ -1,0 +1,218 @@
+/* ───── PAGE ───── */
+.sobre-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-light);
+}
+
+/* ───── WRAPPER ───── */
+.sobre-wrapper {
+  width: 400px;
+  height: 280px;
+  position: relative;
+  background: var(--red-primary);
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard);
+}
+
+.sobre-wrapper.open {
+  cursor: default;
+  pointer-events: none; /* Bloquea el wrapper */
+}
+
+/* ───── LIDS ───── */
+.lid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-left: 200px solid transparent;
+  border-right: 200px solid transparent;
+  border-bottom: 140px solid transparent;
+  transform-origin: top;
+}
+
+.lid.front {
+  border-top: 140px solid #a02020;
+  transform: rotateX(0deg);
+  transition: transform 0.25s linear;
+  transition-delay: 0.75s;
+  z-index: 3;
+}
+
+.sobre-wrapper.open .lid.front {
+  transform: rotateX(90deg);
+  transition-delay: 0s;
+}
+
+.lid.back {
+  border-top: 140px solid var(--red-primary);
+  transform: rotateX(90deg);
+  transition: transform 0.25s linear;
+  transition-delay: 0.5s;
+  z-index: 1;
+}
+
+.sobre-wrapper.open .lid.back {
+  transform: rotateX(180deg);
+  transition-delay: 0.25s;
+}
+
+/* ───── BODY ───── */
+.sobre-body {
+  position: absolute;
+  inset: 0;
+  border-top: 140px solid transparent;
+  border-left: 200px solid #a02020;
+  border-right: 200px solid #a02020;
+  border-bottom: 140px solid #a02020;
+  z-index: 3;
+}
+
+/* ───── NAMES ───── */
+.sobre-names {
+  position: absolute;
+  bottom: -120px;
+  left: -180px;
+  right: -180px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.name-block {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.label {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.name {
+  font-size: 1.5rem;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* ───── LETTER ───── */
+.letter {
+  position: absolute;
+  top: 0;
+  width: 85%;
+  height: 85%;
+  background: linear-gradient(
+    180deg,
+    var(--paper-white),
+    var(--paper-cream)
+  );
+  border-radius: 12px;
+  z-index: 2;
+  transform: translateY(0);
+  transition: transform 0.5s ease;
+  padding: 2rem 1.5rem;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+  pointer-events: auto; /* ← ESTO ES CLAVE: permite clicks en la carta */
+}
+
+.letter.out {
+  transform: translateY(-80px);
+  transition-delay: 0.5s;
+}
+
+/* ───── LETTER CONTENT ───── */
+.letter-content {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  text-align: center;
+}
+
+.letter-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-content h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--red-primary);
+}
+
+.letter-content p {
+  font-style: italic;
+}
+
+/* ───── HEART ───── */
+.heart-wrapper {
+  display: flex;
+  justify-content: center;
+  pointer-events: auto; /* ← También aseguramos que el corazón sea clickeable */
+}
+
+@media (max-width: 480px) {
+  /* Wrapper más chico */
+  .sobre-wrapper {
+    width: 320px;
+    height: 220px;
+  }
+
+  /* Tapas */
+  .lid {
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-bottom: 110px solid transparent;
+  }
+
+  .lid.front {
+    border-top: 110px solid #a02020;
+  }
+
+  .lid.back {
+    border-top: 110px solid var(--red-primary);
+  }
+
+  /* Cuerpo */
+  .sobre-body {
+    border-top: 110px solid transparent;
+    border-left: 160px solid #a02020;
+    border-right: 160px solid #a02020;
+    border-bottom: 110px solid #a02020;
+  }
+
+  /* Carta */
+  .letter {
+    padding: 1.2rem 1rem;
+  }
+
+  .letter.out {
+    transform: translateY(-60px);
+  }
+
+  /* Texto */
+  .letter-content h3 {
+    font-size: 1.4rem;
+  }
+
+  .letter-content p {
+    font-size: 0.9rem;
+  }
+
+  /* Nombres */
+  .sobre-names {
+    bottom: -95px;
+    left: -140px;
+    right: -140px;
+  }
+
+  .name {
+    font-size: 1.2rem;
+  }
+}
